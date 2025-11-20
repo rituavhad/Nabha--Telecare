@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a8dadc, #457b9d);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .register-container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1d3557;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      border-color: #457b9d;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #1d3557;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16324f;
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .extra-links a {
+      font-size: 14px;
+      color: #1d3557;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2 id="title">Patient Registration</h2>
+
+    <!-- Language Selector -->
+    <label for="language">🌐 Choose Language</label>
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिंदी (Hindi)</option>
+      <option value="mr">मराठी (Marathi)</option>
+      <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+    </select>
+
+    <form onsubmit="redirectToDashboard(event)">
+      <label id="nameLabel" for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter Full Name" required>
+
+      <label id="ageLabel" for="age">Age</label>
+      <input type="number" id="age" name="age" placeholder="Enter Age" required>
+
+      <label id="genderLabel" for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">-- Select --</option>
+        <option value="male" id="male">Male</option>
+        <option value="female" id="female">Female</option>
+        <option value="other" id="other">Other</option>
+      </select>
+
+      <label id="phoneLabel" for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required>
+
+      <label id="passwordLabel" for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+      <button type="submit" id="registerBtn">Register</button>
+    </form>
+
+    <div class="extra-links">
+      <a href="patient login.html" id="loginLink">Already have an account? Login</a>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Patient Registration",
+        name: "Full Name",
+        age: "Age",
+        gender: "Gender",
+        male: "Male",
+        female: "Female",
+        other: "Other",
+        phone: "Phone Number",
+        password: "Password",
+        register: "Register",
+        loginLink: "Already have an account? Login"
+      },
+      hi: {
+        title: "रोगी पंजीकरण",
+        name: "पूरा नाम",
+        age: "आयु",
+        gender: "लिंग",
+        male: "पुरुष",
+        female: "महिला",
+        other: "अन्य",
+        phone: "फ़ोन नंबर",
+        password: "पासवर्ड",
+        register: "पंजीकरण",
+        loginLink: "पहले से खाता है? लॉगिन करें"
+      },
+      mr: {
+        title: "रुग्ण नोंदणी",
+        name: "पूर्ण नाव",
+        age: "वय",
+        gender: "लिंग",
+        male: "पुरुष",
+        female: "महिला",
+        other: "इतर",
+        phone: "फोन नंबर",
+        password: "पासवर्ड",
+        register: "नोंदणी",
+        loginLink: "आधीच खाते आहे? लॉगिन करा"
+      },
+      pa: {
+        title: "ਮਰੀਜ਼ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+        name: "ਪੂਰਾ ਨਾਮ",
+        age: "ਉਮਰ",
+        gender: "ਲਿੰਗ",
+        male: "ਮਰਦ",
+        female: "ਔਰਤ",
+        other: "ਹੋਰ",
+        phone: "ਫੋਨ ਨੰਬਰ",
+        password: "ਪਾਸਵਰਡ",
+        register: "ਰਜਿਸਟਰ",
+        loginLink: "ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲਾਗਇਨ ਕਰੋ"
+      }
+    };
+
+    function changeLanguage() {
+      const lang = document.getElementById("language").value;
+      const t = translations[lang];
+
+      document.getElementById("title").innerText = t.title;
+      document.getElementById("nameLabel").innerText = t.name;
+      document.getElementById("ageLabel").innerText = t.age;
+      document.getElementById("genderLabel").innerText = t.gender;
+      document.getElementById("male").innerText = t.male;
+      document.getElementById("female").innerText = t.female;
+      document.getElementById("other").innerText = t.other;
+      document.getElementById("phoneLabel").innerText = t.phone;
+      document.getElementById("passwordLabel").innerText = t.password;
+      document.getElementById("registerBtn").innerText = t.register;
+      document.getElementById("loginLink").innerText = t.loginLink;
+    }
+
+    //  Redirect to patient login after registration
+    function redirectTopatientlogin() {
+      event.preventDefault()
+      window.location.href = "patient login.html";
+    }
+  </script>
+</body>
+</html>

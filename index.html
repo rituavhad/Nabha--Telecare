@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telemedicine Access in Nabha</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #f4f8fb;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2rem;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    section h2 {
+      color: #0077b6;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+    #quick-access div {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    #quick-access button {
+      background-color: #00b4d8;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #quick-access button:hover {
+      background-color: #0096c7;
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+    footer {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+    .lang-buttons {
+      text-align: center;
+      margin: 15px 0;
+    }
+    .lang-switch {
+      margin: 5px;
+      padding: 8px 15px;
+      border: 1px solid #0077b6;
+      border-radius: 6px;
+      cursor: pointer;
+      background: white;
+      color: #0077b6;
+    }
+    .lang-switch:hover {
+      background: #0077b6;
+      color: white;
+    }
+      /* Emergency Button */
+    #emergency-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: red;
+      color: white;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    #emergency-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <h1 id="main-title"
+        data-en="Telemedicine Access in Nabha"
+        data-pa="ਨਭਾ ਵਿੱਚ ਟੈਲੀਮੇਡੀਸਿਨ ਪਹੁੰਚ"
+        data-hi="नभा में टेलीमेडिसिन पहुंच">
+        Telemedicine Access in Nabha
+    </h1>
+    <p id="tagline"
+       data-en="Bringing quality healthcare to rural communities"
+       data-pa="ਪਿੰਡੂ ਸਮੁਦਾਇਆਂ ਤੱਕ ਗੁਣਵੱਤਾ ਵਾਲੀ ਸਿਹਤ ਸੇਵਾ ਲਿਆਂਦਾ"
+       data-hi="ग्रामीण समुदायों तक गुणवत्तापूर्ण स्वास्थ्य सेवा पहुंचाना">
+       Bringing quality healthcare to rural communities
+    </p>
+  </header>
+
+  <!-- Language Switch -->
+  <div class="lang-buttons">
+    <button class="lang-switch" onclick="switchLang('en')">English</button>
+    <button class="lang-switch" onclick="switchLang('pa')">ਪੰਜਾਬੀ</button>
+    <button class="lang-switch" onclick="switchLang('hi')">हिन्दी</button>
+  </div>
+
+  <!-- Quick Access Section -->
+  <section id="quick-access">
+    <h2 id="quick-title"
+        data-en="Quick Access"
+        data-pa="ਤੁਰੰਤ ਪਹੁੰਚ"
+        data-hi="त्वरित पहुँच">
+        Quick Access
+    </h2>
+    <div>
+      <a href="patient registration.html"><button id="btn-patient"
+        data-en="Patient Portal"
+        data-pa="ਮਰੀਜ਼ ਪੋਰਟਲ"
+        data-hi="मरीज पोर्टल">Patient Portal</button></a>
+
+      <a href="doctor.html"><button id="btn-doctor"
+        data-en="Doctor Portal"
+        data-pa="ਡਾਕਟਰ ਪੋਰਟਲ"
+        data-hi="डॉक्टर पोर्टल">Doctor Portal</button></a>
+<a href="pharmacy.html"><button id="btn-pharmacy"
+        data-en="Pharmacy Portal"
+        data-pa="ਫਾਰਮੇਸੀ ਪੋਰਟਲ"
+        data-hi="फार्मेसी पोर्टल">Pharmacy Portal</button></a>
+
+<a href="lab.html"><button id="btn-lab"
+        data-en="Lab Portal"
+        data-pa="ਲੈਬ ਪੋਰਟਲ"
+        data-hi="लैब पोर्टल">Lab Portal</button></a>
+
+      
+
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 id="about-title"
+        data-en="About the Project"
+        data-pa="ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ"
+        data-hi="परियोजना के बारे में">
+        About the Project
+    </h2>
+    <p id="about-p1"
+       data-en="Our project aims to improve healthcare accessibility in Nabha by providing a telemedicine platform that connects patients with qualified doctors remotely."
+       data-pa="ਸਾਡਾ ਪ੍ਰੋਜੈਕਟ ਨਭਾ ਵਿੱਚ ਸਿਹਤ ਸੇਵਾਵਾਂ ਦੀ ਪਹੁੰਚ ਸੁਧਾਰਨ ਲਈ ਟੈਲੀਮੇਡੀਸਿਨ ਪਲੇਟਫਾਰਮ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜੋ ਮਰੀਜ਼ਾਂ ਨੂੰ ਯੋਗ ਡਾਕਟਰਾਂ ਨਾਲ ਦੂਰੋਂ ਜੋੜਦਾ ਹੈ।"
+       data-hi="हमारा प्रोजेक्ट नभा में स्वास्थ्य सेवाओं की पहुंच को बेहतर बनाने के लिए एक टेलीमेडिसिन प्लेटफॉर्म प्रदान करता है जो मरीजों को योग्य डॉक्टरों से दूर से जोड़ता है।">
+       Our project aims to improve healthcare accessibility in Nabha by providing a telemedicine platform that connects patients with qualified doctors remotely.
+    </p>
+    <p id="about-p2"
+       data-en="Features include online consultations, health records management, and real-time monitoring for critical patients."
+       data-pa="ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਿੱਚ ਆਨਲਾਈਨ ਸਲਾਹ-ਮਸ਼ਵਰਾ, ਸਿਹਤ ਰਿਕਾਰਡ ਪ੍ਰਬੰਧਨ ਅਤੇ ਗੰਭੀਰ ਮਰੀਜ਼ਾਂ ਲਈ ਰੀਅਲ-ਟਾਈਮ ਨਿਗਰਾਨੀ ਸ਼ਾਮਲ ਹਨ।"
+       data-hi="विशेषताओं में ऑनलाइन परामर्श, स्वास्थ्य रिकॉर्ड प्रबंधन और गंभीर मरीजों के लिए वास्तविक समय निगरानी शामिल है।">
+       Features include online consultations, health records management, and real-time monitoring for critical patients.
+    </p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 id="services-title"
+        data-en="Services"
+        data-pa="ਸੇਵਾਵਾਂ"
+        data-hi="सेवाएँ">
+        Services
+    </h2>
+    <ul>
+      <li data-en="Online Consultations with Doctors"
+          data-pa="ਡਾਕਟਰਾਂ ਨਾਲ ਆਨਲਾਈਨ ਸਲਾਹ-ਮਸ਼ਵਰਾ"
+          data-hi="डॉक्टरों से ऑनलाइन परामर्श">
+          Online Consultations with Doctors
+      </li>
+      <li data-en="Remote Diagnostics and Reports"
+          data-pa="ਦੂਰ-ਦਰਾਜ਼ ਨਿਦਾਨ ਅਤੇ ਰਿਪੋਰਟਾਂ"
+          data-hi="दूरस्थ निदान और रिपोर्टें">
+          Remote Diagnostics and Reports
+      </li>
+      <li data-en="Health Monitoring for Chronic Diseases"
+          data-pa="ਦੀਰਘ ਰੋਗਾਂ ਲਈ ਸਿਹਤ ਨਿਗਰਾਨੀ"
+          data-hi="दीर्घकालिक रोगों के लिए स्वास्थ्य निगरानी">
+          Health Monitoring for Chronic Diseases
+      </li>
+      <li data-en="Emergency Alerts and Ambulance Requests"
+          data-pa="ਐਮਰਜੈਂਸੀ ਚੇਤਾਵਨੀਆਂ ਅਤੇ ਐਂਬੂਲੈਂਸ ਬੇਨਤੀਆਂ"
+          data-hi="आपातकालीन अलर्ट और एम्बुलेंस अनुरोध">
+          Emergency Alerts and Ambulance Requests
+      </li>
+    </ul>
+  </section>
+<!-- Our Team Section -->
+<section id="team">
+  <h2>Our Team</h2>
+  <ul>
+    <li><b>Avhad Ritu Nandkumar</b>- Team Lead</li>
+    <li><b>Rajole Samrudhi Nana</b>- Developer</li>
+    <li><b>Gholap Pradnya Dnyaneshwar</b>- Designer</li>
+    <li><b>Hande Shreya Dattatray</b>- Research</li>
+    <li><b>Kolhe Siddhi Sandip</b>- Testing</li>
+    <li><b>Satpute Shreyash Santosh</b>- Documentation</li>
+  </ul>
+</section>
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 id="contact-title"
+        data-en="Contact Us"
+        data-pa="ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ"
+        data-hi="हमसे संपर्क करें">
+        Contact Us
+    </h2>
+    <p id="contact-email"
+       data-en="Email: telemedicine.nabha@sih.com"
+       data-pa="ਈਮੇਲ: telemedicine.nabha@sih.com"
+       data-hi="ईमेल: telemedicine.nabha@sih.com">
+       Email: telemedicine.nabha@sih.com
+    </p>
+    <p id="contact-phone"
+       data-en="Phone: +91-8664235719"
+       data-pa="ਫੋਨ: +91-8664235719"
+       data-hi="फ़ोन: +91-8664235719">
+       Phone: +91-8664235719
+    </p>
+    <p id="contact-address"
+       data-en="Address: Nabha, Punjab, India"
+       data-pa="ਪਤਾ: ਨਭਾ, ਪੰਜਾਬ, ਭਾਰਤ"
+       data-hi="पता: नभा, पंजाब, भारत">
+       Address: Nabha, Punjab, India
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p id="footer-text"
+       data-en="© 2025 Nabha Telecare | Powered by Smart India Hackathon"
+       data-pa="© 2025 ਨਭਾ ਟੈਲੀਕੇਅਰ | ਸਮਾਰਟ ਇੰਡੀਆ ਹੈਕਾਥਾਨ ਦੁਆਰਾ ਸੰਚਾਲਿਤ"
+       data-hi="© 2025 नभा टेलीकेयर | स्मार्ट इंडिया हैकथॉन द्वारा संचालित">
+       © 2025 Nabha Telecare | Powered by Smart India Hackathon
+    </p>
+  </footer>
+
+  <!-- Script for Language Switching -->
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.innerText = el.getAttribute(`data-${lang}`);
+      });
+    }
+  </script>
+   <button id="emergency-btn">🚨 Emergency</button>
+</body>
+</html>

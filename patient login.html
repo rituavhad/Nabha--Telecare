@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #a8dadc, #457b9d);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 20px;
+  }
+  .container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+  }
+  h2 { text-align: center; color: #1d3557; margin-bottom: 15px; }
+  label { font-size: 14px; font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
+  input, select, textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+  input:focus, select:focus, textarea:focus { border-color: #457b9d; outline: none; }
+  button { width: 100%; padding: 10px; background: #1d3557; color: white; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #16324f; }
+  .hidden { display: none; }
+  .result, .reminder-list { margin-top: 10px; padding: 10px; border-radius: 5px; background: #e9f5ff; color: #333; white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+  <h2 id="loginTitle">Patient Login</h2>
+
+  <label for="language">🌐 Choose Language</label>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिंदी (Hindi)</option>
+    <option value="mr">मराठी (Marathi)</option>
+    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+  </select>
+
+  <form onsubmit="handleLogin(event)">
+    <label id="emailLabel" for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter Email" required>
+
+    <label id="passwordLabel" for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+    <button type="submit" id="loginBtn">Login</button>
+  </form>
+</div>
+
+<div class="container hidden" id="dashboard">
+  <h2>🤖 Patient Dashboard</h2>
+
+  <!-- AI Symptom Checker -->
+  <div>
+    <h3 id="checkerTitle">AI Symptom Checker</h3>
+    <textarea id="symptoms" placeholder="Enter your symptoms..."></textarea>
+    <button onclick="checkSymptoms()" id="checkBtn">Check</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <!-- Medicine Reminder -->
+  <div>
+    <h3 id="reminderTitle">Medicine Reminder</h3>
+    <label id="medicineLabel" for="medicine">Medicine Name</label>
+    <input type="text" id="medicine" placeholder="Enter medicine name">
+
+    <label id="timeLabel" for="time">Time</label>
+    <input type="time" id="time">
+
+    <button onclick="addReminder()" id="addBtn">Add Reminder</button>
+    <div class="reminder-list" id="reminderList"></div>
+  </div>
+  <!-- Connect with Doctor Section -->
+<div>
+  <h3 id="doctorTitle">Connect with Doctor</h3>
+  <label id="selectDoctorLabel" for="doctorSelect">Choose Doctor</label>
+  <select id="doctorSelect">
+    <option value="">-- Select --</option>
+    <option value="Dr. Sharma">Dr. Sharma - General Physician</option>
+    <option value="Dr. Mehta">Dr. Mehta - Cardiologist</option>
+    <option value="Dr. Singh">Dr. Singh - Neurologist</option>
+  </select>
+  <button onclick="startConsultation()" id="startBtn">Start Consultation</button>
+</div>
+
+</div>
+
+<script>
+const translations = {
+  en: {
+    loginTitle: "Patient Login",
+    email: "Email",
+    password: "Password",
+    loginBtn: "Login",
+    checkerTitle: "🤖 AI Symptom Checker",
+    placeholder: "Enter your symptoms...",
+    checkBtn: "Check",
+    reminderTitle: "Medicine Reminder",
+    medicineLabel: "Medicine Name",
+    timeLabel: "Time",
+    addBtn: "Add Reminder"
+  },
+  hi: {
+    loginTitle: "मरीज़ लॉगिन",
+    email: "ईमेल",
+    password: "पासवर्ड",
+    loginBtn: "लॉगिन",
+    checkerTitle: "🤖 एआई लक्षण जांच",
+    placeholder: "अपने लक्षण दर्ज करें...",
+    checkBtn: "जांचें",
+    reminderTitle: "दवा अनुस्मारक",
+    medicineLabel: "दवा का नाम",
+    timeLabel: "समय",
+    addBtn: "जोड़ें"
+  },
+  mr: {
+    loginTitle: "रुग्ण लॉगिन",
+    email: "ई-मेल",
+    password: "पासवर्ड",
+    loginBtn: "लॉगिन",
+    checkerTitle: "🤖 एआय लक्षण तपासणी",
+    placeholder: "तुमची लक्षणे भरा...",
+    checkBtn: "तपासा",
+    reminderTitle: "औषध आठवण",
+    medicineLabel: "औषधाचे नाव",
+    timeLabel: "वेळ",
+    addBtn: "जोडा"
+  },
+  pa: {
+    loginTitle: "ਮਰੀਜ਼ ਲਾਗਇਨ",
+    email: "ਈਮੇਲ",
+    password: "ਪਾਸਵਰਡ",
+    loginBtn: "ਲਾਗਇਨ",
+    checkerTitle: "🤖 ਏਆਈ ਲੱਛਣ ਚੈਕਰ",
+    placeholder: "ਆਪਣੇ ਲੱਛਣ ਦਰਜ ਕਰੋ...",
+    checkBtn: "ਚੈਕ ਕਰੋ",
+    reminderTitle: "ਦਵਾਈ ਯਾਦ",
+    medicineLabel: "ਦਵਾਈ ਦਾ ਨਾਮ",
+    timeLabel: "ਸਮਾਂ",
+    addBtn: "ਜੋੜੋ"
+  }
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  const t = translations[lang];
+  document.getElementById("loginTitle").innerText = t.loginTitle;
+  document.getElementById("emailLabel").innerText = t.email;
+  document.getElementById("passwordLabel").innerText = t.password;
+  document.getElementById("loginBtn").innerText = t.loginBtn;
+  document.getElementById("checkerTitle").innerText = t.checkerTitle;
+  document.getElementById("symptoms").placeholder = t.placeholder;
+  document.getElementById("checkBtn").innerText = t.checkBtn;
+  document.getElementById("reminderTitle").innerText = t.reminderTitle;
+  document.getElementById("medicineLabel").innerText = t.medicineLabel;
+  document.getElementById("timeLabel").innerText = t.timeLabel;
+  document.getElementById("addBtn").innerText = t.addBtn;
+}
+
+// Login simulation
+function handleLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  if (email.includes("@") && password.length >= 4) {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    alert("Invalid login details");
+  }
+}
+
+// AI Symptom Checker
+function checkSymptoms() {
+  let input = document.getElementById("symptoms").value.toLowerCase();
+  let result = "";
+  if (input.includes("fever") && input.includes("cough")) {
+    result = "Possible Condition: Flu or Infection 🤒\nRecommendation: Visit a doctor if fever persists.";
+  } 
+  else if (input.includes("headache") && input.includes("vomit")) {
+    result = "Possible Condition: Migraine 🤕\nRecommendation: Consult a doctor soon.";
+  } 
+  else if (input.includes("chest pain")) {
+    result = "⚠️ Serious Condition: Possible Heart Issue\nRecommendation: Urgent – Go to hospital immediately!";
+  } 
+  else {
+    result = "Condition not clear. Please consult a doctor for better advice.";
+  }
+  document.getElementById("result").innerText = result;
+}
+
+// Medicine Reminder
+let reminders = [];
+function addReminder() {
+  const med = document.getElementById("medicine").value;
+  const time = document.getElementById("time").value;
+  if (med && time) {
+    reminders.push({medicine: med, time: time});
+    renderReminders();
+    document.getElementById("medicine").value = "";
+    document.getElementById("time").value = "";
+  } else {
+    alert("Please enter medicine name and time");
+  }
+}
+function renderReminders() {
+  const list = document.getElementById("reminderList");
+  list.innerHTML = reminders.map(r => `💊 ${r.medicine} at ⏰ ${r.time}`).join("\n");
+}
+function startConsultation() {
+  const doctor = document.getElementById("doctorSelect").value;
+  if (doctor) {
+    alert(`Connecting with ${doctor}... (Simulation)`); 
+    // In future, you can integrate real video call APIs like Jitsi or Zoom SDK
+  } else {
+    alert("Please select a doctor first");
+  }
+}
+
+</script>
+
+</body>
+</html>

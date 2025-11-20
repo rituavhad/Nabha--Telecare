@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f8fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0077b6;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background-color: #00b4d8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0096c7;
+        }
+
+        .btn-alt {
+            background-color: #e63946;
+        }
+
+        .btn-alt:hover {
+            background-color: #c1121f;
+        }
+
+        .profile {
+            background-color: #023e8a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .profile h2,
+        .profile p {
+            color: white;
+            margin: 5px 0;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .requests,
+        .prescription {
+            margin-bottom: 30px;
+        }
+
+        .requests h2,
+        .prescription h2 {
+            margin-bottom: 15px;
+            color: #0077b6;
+        }
+
+        .patient-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .patient-card p {
+            margin: 5px 0;
+        }
+
+        form input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            background: #0077b6;
+            color: white;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Doctor Dashboard</h1>
+        <button class="btn">Available ✅</button>
+        <section class="profile">
+            <h2>Dr. Sojwal Sharma</h2>
+            <p>Specialization: General Physician</p>
+            <p>Experience: 10+ years</p>
+        </section>
+    </header>
+
+    <main>
+        <section class="requests">
+            <h2>Patient Consultation Requests</h2>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Suresh Kumar</p>
+                <p><b>Symptoms:</b> Fever, Cough</p>
+                <p><b>Gender:</b> Male</p>
+                <p><b>Age:</b> 44</p>
+                <p><b>Village:</b> Gobindgarh</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Aarti Devi</p>
+                <p><b>Symptoms:</b> High blood pressure</p>
+                <p><b>Gender:</b> Female</p>
+                <p><b>Age:</b> 20</p>
+                <p><b>Village:</b> Bhadson</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Neha Sanap</p>
+                <p><b>Symptoms:</b> Stomachache</p>
+                <p><b>Gender:</b> Female</p>
+                <p><b>Age:</b> 35</p>
+                <p><b>Village:</b> Amloh</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Mohit Sharma</p>
+                <p><b>Symptoms:</b> Diabetes Follow-up</p>
+                <p><b>Gender:</b> Male</p>
+                <p><b>Age:</b> 49</p>
+                <p><b>Village:</b> Sakraudi</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Ramesh Kumar</p>
+                <p><b>Symptoms:</b> Chest Pain</p>
+                <p><b>Gender:</b> Male</p>
+                <p><b>Age:</b> 60</p>
+                <p><b>Village:</b> Amloh</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+
+            <div class="patient-card">
+                <p><b>Patient:</b> Pooja Rani</p>
+                <p><b>Symptoms:</b> Skin Rash & Itching</p>
+                <p><b>Gender:</b> Female</p>
+                <p><b>Age:</b> 22</p>
+                <p><b>Village:</b> Sakraudi</p>
+                <button class="btn">Start Video Call</button>
+                <button class="btn btn-alt">Reject</button>
+            </div>
+        </section>
+
+        <section class="prescription">
+            <h2>Write Prescription</h2>
+            <form>
+                <input type="text" placeholder="Medicine Name"><br>
+                <input type="text" placeholder="Dosage (e.g. 1-0-1)"><br>
+                <input type="text" placeholder="Duration (5 days)"><br>
+            </form>
+            <button class="btn">Send to Patient</button>
+            <button class="btn">Send to Pharmacist</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Nabha Telecare 2025 | Powered by Smart India Hackathon</p>
+    </footer>
+</body>
+</html>

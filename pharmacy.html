@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pharmacy Dashboard</title>
+  <style>
+    body { font-family: Arial; background:#f4f6f9; margin:20px; }
+    header, footer { background:#0d6efd; color:#fff; text-align:center; padding:10px; border-radius:8px; }
+    h2 { color:#0d6efd; margin-top:20px; }
+    .card { background:#fff; padding:12px; margin:10px 0; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    input { padding:6px; margin:4px; }
+    button { padding:6px 12px; margin:4px; border:none; border-radius:6px; cursor:pointer;}
+    .btn { background:#198754; color:#fff; }
+    .btn-alt { background:#dc3545; color:#fff; }
+    .btn-info { background:#0dcaf0; color:#000; }
+    .status { margin-top:6px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <header><h1>Pharmacy Portal</h1></header>
+
+  <!-- Inventory Section -->
+  <h2>Inventory</h2>
+  <div class="card">
+    <input id="med" placeholder="Medicine name">
+    <input id="qty" type="number" placeholder="Qty">
+    <button class="btn" onclick="addMedicine()">Add</button>
+    <ul id="inventory"></ul>
+  </div>
+
+  <!-- Prescription Section -->
+  <h2>Prescriptions</h2>
+  <div class="card">
+    <p><b>Patient:</b> Ramesh Kumar – Paracetamol</p>
+    <button class="btn" onclick="setStatus(this,'Available ✅')">Available</button>
+    <button class="btn-alt" onclick="setStatus(this,'Not Available ❌')">Not Available</button>
+    <button class="btn-info" onclick="setStatus(this,'Delivered 🚚')">Delivered</button>
+    <button class="btn" onclick="setStatus(this,'Taken by Patient 👩‍🌾')">Taken</button>
+    <p class="status">Status: Pending ⏳</p>
+  </div>
+
+  <footer>
+    <p id="footer-text"
+       data-en="© 2025 Nabha Telecare | Powered by Smart India Hackathon"
+       data-pa="© 2025 ਨਭਾ ਟੈਲੀਕੇਅਰ | ਸਮਾਰਟ ਇੰਡੀਆ ਹੈਕਾਥਾਨ ਦੁਆਰਾ ਸੰਚਾਲਿਤ"
+       data-hi="© 2025 नभा टेलीकेयर | स्मार्ट इंडिया हैकथॉन द्वारा संचालित">
+       © 2025 Nabha Telecare | Powered by Smart India Hackathon
+    </p>
+  </footer>
+  <script>
+    // Inventory function
+    let inventory = [];
+    function addMedicine(){
+      let med = document.getElementById("med").value;
+      let qty = document.getElementById("qty").value;
+      if(med && qty){
+        inventory.push(`${med} - ${qty}`);
+        document.getElementById("inventory").innerHTML =
+          inventory.map(m => `<li>${m}</li>`).join("");
+        document.getElementById("med").value="";
+        document.getElementById("qty").value="";
+      }
+    }
+
+    // Status update function
+    function setStatus(btn, newStatus){
+      let card = btn.closest(".card");
+      card.querySelector(".status").textContent = "Status: " + newStatus;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f8fb;
+      color: #333;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+    }
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .test-request, .report-upload {
+      background: white;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .test-request h2, .report-upload h2 {
+      color: #6a11cb;
+      margin-bottom: 10px;
+    }
+    .patient-card {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px 5px 0 0;
+    }
+    button:hover {
+      background: #4a0da1;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #6a11cb;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lab Portal</h1>
+    <p>Manage Test Requests & Upload Reports</p>
+  </header>
+
+  <div class="container">
+    <!-- Test Requests Section -->
+    <div class="test-request">
+      <h2>Test Requests</h2>
+
+      <div class="patient-card">
+        <p><b>Patient:</b> Ramesh Kumar</p>
+        <p><b>Requested Test:</b> Blood Sugar</p>
+        <button>Mark as Done</button>
+      </div>
+
+      <div class="patient-card">
+        <p><b>Patient:</b> Pooja Rani</p>
+        <p><b>Requested Test:</b> Skin Biopsy</p>
+        <button>Mark as Done</button>
+      </div>
+    </div>
+
+    <!-- Report Upload Section -->
+    <div class="report-upload">
+      <h2>Upload & Send Report</h2>
+      <form>
+        <label for="patient">Select Patient:</label>
+        <select id="patient">
+          <option>Ramesh Kumar</option>
+          <option>Pooja Rani</option>
+          <option>Suresh Kumar</option>
+        </select>
+        <label for="report">Upload File:</label>
+        <input type="file" id="report" accept=".pdf,.jpg,.png">
+        <div>
+          <button type="submit">Upload Report</button>
+          <button type="button">Send to Doctor</button>
+          <button type="button">Send to Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+   <footer>
+    <p id="footer-text"
+       data-en="© 2025 Nabha Telecare | Powered by Smart India Hackathon"
+       data-pa="© 2025 ਨਭਾ ਟੈਲੀਕੇਅਰ | ਸਮਾਰਟ ਇੰਡੀਆ ਹੈਕਾਥਾਨ ਦੁਆਰਾ ਸੰਚਾਲਿਤ"
+       data-hi="© 2025 नभा टेलीकेयर | स्मार्ट इंडिया हैकथॉन द्वारा संचालित">
+       © 2025 Nabha Telecare | Powered by Smart India Hackathon
+    </p>
+  </footer>
+</body>
+</html>
